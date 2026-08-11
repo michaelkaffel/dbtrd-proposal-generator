@@ -1,0 +1,1 @@
+# Makes data/ a package so models/ can import from it cleanly.

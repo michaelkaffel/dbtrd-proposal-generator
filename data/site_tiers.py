@@ -1,0 +1,38 @@
+SITE_TIERS = {
+    "single": {
+        "label": "Web development — single page",
+        "price_range": (500, 500),
+        "page_range": (1, 1),
+        "handicap": 0,
+        "description": "Single-page site",
+        "revision_cap": 1,
+        "is_estimate": False,
+    },
+    "foundational": {
+            "label": "Web development — foundational",
+            "price_range": (600, 1500),
+            "page_range": (2, 5),
+            "handicap": 1,
+            "description": "A multipage site with the essentials",
+            "revision_cap": 1,
+            "is_estimate": True,
+        },
+    "established": {
+            "label": "Web development — established",
+            "price_range": (1500, 2000),
+            "page_range": (4, 8),
+            "handicap": 2,
+            "description": "Multi-page site for an established business",
+            "revision_cap": 1,
+            "is_estimate": True,
+        },
+    "custom": {
+            "label": "Web development — custom",
+            "price_range": (4000, 10000),
+            "page_range": (6, 20),
+            "handicap": 4,
+            "description": "Custom-scoped site",
+            "revision_cap": 1,
+            "is_estimate": True,
+        },
+}

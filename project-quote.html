@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Quote — Down By The River Development</title>
+    <style>
+        :root {
+            --terracotta: #c96a3e;
+            --terracotta-light: #f2e2d8;
+            --river-blue: #3e6c96;
+            --river-blue-light: #e2ecf2;
+            --text-dark: #2b2723;
+            --text-muted: #6b6259;
+            --border: #e5ddd3;
+            --bg: #fdfaf6;
+            --warn: #a3671c;
+            --warn-light: #faefd9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header .brand {
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--river-blue);
+            font-weight: 700;
+            margin: 36px 0 12px;
+        }
+
+        .note {
+            background: var(--river-blue-light);
+            border-left: 3px solid var(--river-blue);
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .warn-box {
+            background: var(--warn-light);
+            border-left: 3px solid var(--warn);
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .warn-box strong {
+            color: var(--warn);
+        }
+
+        .problem-solution {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .problem-solution .ps-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .problem-solution .ps-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .problem-solution .ps-tag {
+            flex-shrink: 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            height: fit-content;
+            white-space: nowrap;
+        }
+
+        .problem-solution .ps-tag.problem {
+            background: var(--warn-light);
+            color: var(--warn);
+        }
+
+        .problem-solution .ps-tag.solution {
+            background: var(--terracotta-light);
+            color: var(--terracotta);
+        }
+
+        .problem-solution .ps-text {
+            font-size: 13.5px;
+            color: var(--text-dark);
+        }
+
+        .problem-solution .ps-text strong {
+            color: var(--text-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--terracotta-light);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td.price {
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td.desc {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-row td {
+            background: var(--terracotta-light);
+            font-weight: 700;
+            font-size: 15px;
+            border-top: 2px solid var(--terracotta);
+        }
+
+        .bundle-box {
+            margin-top: 20px;
+            background: #fff;
+            border: 2px solid var(--terracotta);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .bundle-box .label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .bundle-box .label strong {
+            display: block;
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .bundle-box .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        .timeline {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .revision-key {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 4px 0;
+            margin-top: 8px;
+        }
+
+        .revision-key td {
+            font-size: 13px;
+            padding: 10px 16px;
+        }
+
+        .revision-key td.item {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .revision-key td.cap {
+            color: var(--river-blue);
+        }
+
+        .revision-key td.overage {
+            color: var(--text-muted);
+        }
+
+        .timeline-section {
+            margin-top: 20px;
+        }
+
+        .timeline-track {
+            position: relative;
+            margin-top: 20px;
+            padding-left: 28px;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: -34px;
+            top: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            border: 2px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--terracotta);
+        }
+
+        .timeline-step.parallel::before {
+            background: var(--river-blue);
+            box-shadow: 0 0 0 2px var(--river-blue);
+        }
+
+        .timeline-step .step-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .timeline-step .step-when {
+            font-size: 12px;
+            color: var(--river-blue);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .timeline-step .step-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer .signoff {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .wrapper {
+                max-width: 100%;
+                padding: 20px 24px;
+            }
+
+            .note,
+            .warn-box,
+            .problem-solution,
+            .bundle-box,
+            table,
+            .revision-key,
+            .timeline-step,
+            header,
+            .parties,
+            .clause,
+            .payment-table,
+            tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .section-title,
+            .clause-title {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .timeline-block {
+                break-before: page;
+                page-break-before: always;
+            }
+
+            .timeline-track {
+                break-inside: auto;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            footer {
+                margin-top: 16px;
+                padding-top: 12px;
+            }
+
+            .signatures {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <header style="display: flex; align-items: center;">
+            <div>
+                <img src="https://downbyriverdev.com/assets/logo-transparent.webp" width="125px"
+                    style="margin-right: 60px;" />
+            </div>
+            <div>
+                <div class="brand">Down By The River Development</div>
+                <h1>Project Quote</h1>
+                <p>Prepared for Pink Pony Club · July 13, 2026</p>
+            </div>
+        </header>
+
+        <div class="note">
+            This quote covers a three-page site (a full-screen landing page with CTA buttons, a contact/directions page, and a password protected 
+            menu upload page to update the menu PDF hosted on the site), a small brand package built on
+            your existing logo, and a design mockup styled to your 90s pastel direction. Each piece is broken
+            out below so you can see exactly what's included.
+        </div>
+
+        <div class="problem-solution">
+            <div class="ps-row">
+                <div class="ps-tag problem">Problem</div>
+                <div class="ps-text">Linking directly to CashApp for the menu would have sent visitors off your
+                    site entirely — once they leave, there's no guarantee they come back to order or find
+                    directions, and the menu itself wouldn't look or feel like the rest of your site.</div>
+            </div>
+            <div class="ps-row">
+                <div class="ps-tag solution">Solution</div>
+                <div class="ps-text">Link a PDF of the menu. Menu updates can be made by uploading a new PDF to a non-indexed password protected page on the domain.</div>
+            </div>
+            
+        </div>
+
+        <div class="section-title">Line Items</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th style="text-align:right;">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        Logo extension
+                        <div class="desc">Secondary &amp; tertiary marks, built from your existing logo</div>
+                    </td>
+                    <td class="price">$150</td>
+                </tr>
+                <tr>
+                    <td>
+                        Brand colors &amp; secondary font direction
+                        <div class="desc">Pastel palette + secondary typeface pairing, in your 90s western/tarot
+                            direction</div>
+                    </td>
+                    <td class="price">$125</td>
+                </tr>
+                <tr>
+                    <td>
+                        Copy
+                        <div class="desc">Near-final draft written for every section; you revise into your own voice,
+                            we check fit</div>
+                    </td>
+                    <td class="price">$350</td>
+                </tr>
+                <tr>
+                    <td>
+                        Design mockup
+                        <div class="desc">Full visual layout in Pixelmator, all three pages, styled to your brand
+                            direction</div>
+                    </td>
+                    <td class="price">$250</td>
+                </tr>
+                <tr>
+                    <td>
+                        Image curation
+                        <div class="desc">Sourcing &amp; selecting imagery (Canva + stock) matching your visual
+                            direction</div>
+                    </td>
+                    <td class="price">$125</td>
+                </tr>
+                <tr>
+                    <td>
+                        Web development — 3 pages
+                        <div class="desc">Landing page (full-screen block, CTA buttons) + contact/directions page + password protected menu upload page</div>
+                    </td>
+                    <td class="price">$885</td>
+                </tr>
+                <tr>
+                    <td>
+                        Domain transfer &amp; hosting setup
+                        <div class="desc">Namecheap → Cloudflare registrar transfer, Cloudflare hosting configuration
+                            · starts at kickoff, runs alongside other work · billed hourly</div>
+                    </td>
+                    <td class="price">~$60–80</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Total (itemized)</td>
+                    <td class="price">~$1,945–1,965</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="bundle-box">
+            <div class="label">
+                <strong>Bundle Price</strong>
+                <span style="font-size: 12px;">Full package, all items above</span>
+            </div>
+            <div class="amount">~$1,700</div>
+        </div>
+
+        <div class="section-title">Revisions &amp; Hourly Billing</div>
+        <table class="revision-key">
+            <tr>
+                <td class="item">Logo extension</td>
+                <td class="cap">2 rounds included</td>
+                <td class="overage">then $40/hr</td>
+            </tr>
+            <tr>
+                <td class="item">Brand colors &amp; font</td>
+                <td class="cap">2 rounds included</td>
+                <td class="overage">then $40/hr</td>
+            </tr>
+            <tr>
+                <td class="item">Design mockup</td>
+                <td class="cap">2 rounds included</td>
+                <td class="overage">then $40/hr</td>
+            </tr>
+            <tr>
+                <td class="item">Copy</td>
+                <td class="cap">1 additional review pass included</td>
+                <td class="overage">then $40/hr</td>
+            </tr>
+            <tr>
+                <td class="item">Web development</td>
+                <td class="cap">1 round included</td>
+                <td class="overage">then $40/hr</td>
+            </tr>
+            <tr>
+                <td class="item">Ongoing upkeep / extra work</td>
+                <td class="cap">—</td>
+                <td class="overage">$40/hr</td>
+            </tr>
+        </table>
+
+        <div class="timeline-block">
+            <div class="section-title">Project Timeline</div>
+            <div class="timeline">Estimated 4–6 weeks total, built from working-day estimates below rather than a
+                fixed weekly schedule — phases vary in length based on actual effort required.</div>
+            <div class="note" style="margin-top: 10px; margin-bottom: 0;">
+                This timeline moves in both directions: if a revision round is needed at any step, that phase (and
+                everything after it) shifts back accordingly — Developer will share an updated estimate at that point.
+                Likewise, if Client turns around approvals or copy faster than expected, later phases can start early.
+                Developer days and Client turnaround days are tracked separately below since they run on different
+                clocks — Developer's pace is steady, Client's depends on response time.
+            </div>
+            <div class="timeline-section">
+                <div class="timeline-track">
+                    <div class="timeline-step parallel">
+                        <div class="step-title">Domain Transfer <span
+                                style="font-weight: 400; color: var(--river-blue); font-size: 12px;">(runs in
+                                parallel)</span></div>
+                        <div class="step-when">Starts once access is granted</div>
+                        <div class="step-desc">Client to create a Cloudflare account and grant Developer access to
+                            Namecheap before the transfer can begin. Once access is granted, the registrar transfer
+                            typically takes 5–7 days, subject to registrar lock periods outside our control — this
+                            runs alongside all other phases and won't hold up brand, copy, or mockup work, but the
+                            site can't go live until it completes.</div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Brand Direction &amp; Asset Gathering</div>
+                        <div class="step-when">~2–3 Developer days + ~2 Client days per round (up to 2 rounds)</div>
+                        <div class="step-desc">Logo extension, color palette, and secondary font drafted for review.
+                            Image curation and asset gathering (background PNGs, decorative imagery, favicon, social
+                            preview image) run in parallel. Client to provide: business info for the contact page
+                            (hours, address, phone, social links), Square menu embed access, the DoorDash order link,
+                            a Cloudflare account, and Namecheap access.
+                            <br><strong>Check-in:</strong> Developer confirms all items above have been received, and
+                            shares brand direction for review.
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Mockup &amp; Copy (parallel)</div>
+                        <div class="step-when">~3–4 Developer days (mockup) + ~2–3 Developer days (copy draft) + ~2
+                            Client days per round</div>
+                        <div class="step-desc">Mockup built in approved brand direction using placeholder copy, while
+                            near-final copy is drafted and revised into Client's own voice. These two tracks run at
+                            the same time, not back to back.
+                            <br><strong>Check-in:</strong> mockup progress + copy draft shared for review.
+                            <br><strong>Check-in:</strong> revised copy returned, mockup nearing approval.
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Merge &amp; Approval</div>
+                        <div class="step-when">~1 Developer day + ~1–2 Client days</div>
+                        <div class="step-desc">Final copy dropped into the approved mockup; layout confirmed to fit
+                            before development begins.
+                            <br><strong>Check-in:</strong> merged mockup + copy approved before development starts.
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Development</div>
+                        <div class="step-when">~4–5 Developer days</div>
+                        <div class="step-desc">Site built to the approved mockup and copy, Square menu embed
+                            integrated, DoorDash order link connected.
+                            <br><strong>Check-in:</strong> first look at the built site.
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Review &amp; Revisions</div>
+                        <div class="step-when">~2 Developer days + ~2 Client days (1 round included)</div>
+                        <div class="step-desc">Revisions implemented based on feedback from the built site.
+                            <br><strong>Check-in:</strong> revisions delivered, final feedback collected.
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-title">Launch</div>
+                        <div class="step-when">~1 Developer day</div>
+                        <div class="step-desc">Domain live on Cloudflare, site hosted, deployed, and live.
+                            <br><strong>Check-in: pre-payment walkthrough</strong> — final site reviewed together
+                            before balance is due.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="note" style="margin-top: 28px;">
+            A future merch shop is on your radar — Cloudflare hosting is chosen now with that in mind, but the shop
+            itself is out of scope for this project and will be quoted separately when you're ready to build it.
+        </div>
+
+        <footer>
+            <div class="signoff">Michael Kaffel</div>
+            Down By The River Development<br>
+            downbyriverdev.com · michaeldkaffel@gmail.com
+        </footer>

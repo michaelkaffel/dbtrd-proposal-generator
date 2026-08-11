@@ -1,0 +1,81 @@
+OVERAGE_RATE = 40
+
+PRICING = {
+    "logo_extension": {
+        "label": "Logo extension",
+        "price_range": (150, 150),
+        "description": "Secondary & tertiary marks, built from your existing logo",
+        "revision_cap": 2,
+        "is_estimate": False,
+    },
+    "logo_from_scratch": {
+        "label": "Logo (from scratch)",
+        "price_range": (250, 250),
+        "description": "New logo designed from your brand direction",
+        "revision_cap": 2,
+        "is_estimate": False,
+    },
+    "brand_color_direction": {
+            "label": "Brand color direction",
+            "price_range": (75, 75),
+            "description": "Color palette selection, styled to your brand direction",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "font_secondary": {
+            "label": "Font direction (secondary only)",
+            "price_range": (50, 50),
+            "description": "Secondary typeface pairing, built to complement your existing primary font",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "font_full": {
+            "label": "Font direction (primary + secondary)",
+            "price_range": (75, 75),
+            "description": "Primary and secondary typeface selection, no existing font direction required",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "copy_direction_only": {
+            "label": "Copy direction",
+            "price_range": (75, 125),
+            "description": "Voice/direction guidance for copy you write yourself",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "copy_direction_edit": {
+            "label": "Copy direction + edit",
+            "price_range": (150, 200),
+            "description": "Direction guidance plus a full editing pass on your draft",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "copy_full": {
+            "label": "Copy (full copywriting)",
+            "price_range": (350, 350),
+            "description": "Near-final draft written for every section; you revise into your own voice",
+            "revision_cap": 1,
+            "is_estimate": False,
+        },
+    "design_mockup": {
+            "label": "Design mockup",
+            "price_range": (250, 250),
+            "description": "Full visual layout, styled to your brand direction",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "image_curation": {
+            "label": "Image curation",
+            "price_range": (125, 125),
+            "description": "Sourcing & selecting imagery matching your visual direction",
+            "revision_cap": 2,
+            "is_estimate": False,
+        },
+    "domain_transfer": {
+            "label": "Domain transfer & hosting setup",
+            "hourly_rate": 40,
+            "description": "Registrar transfer & hosting setup",
+            "revision_cap": None,
+            "is_estimate": True,
+        },
+}
